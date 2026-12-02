@@ -40,10 +40,27 @@ async function createProduct(req, res, next) {
 }
 
 async function getSellerProducts(req, res, next) {
-   
+
+   try {
+      const seller = req.seller;
+
+      console.log(seller)
+
+      // const products = await productModel.find({seller: seller.id});
+
+      // if (!products) {
+      //    return res.status(404).json({
+      //       message: "No product found.",
+      //       success: false
+      //    })
+      // }
+   }
+   catch (error) {
+      next(error);
+   }
 }
 
-export { 
+export {
    createProduct,
    getSellerProducts
 }
