@@ -40,10 +40,9 @@ async function createProduct(req, res, next) {
 }
 
 async function getSellerProducts(req, res, next) {
-
    try {
       const seller = req.user;
-      
+
       const products = await productModel.find({seller: seller.id});
 
       if (!products) {
