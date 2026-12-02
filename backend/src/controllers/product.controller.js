@@ -39,4 +39,11 @@ async function createProduct(req, res, next) {
    }
 }
 
-export { createProduct }
+async function getSellerProducts(req, res, next) {
+   
+}
+
+export { 
+   createProduct,
+   getSellerProducts
+}
