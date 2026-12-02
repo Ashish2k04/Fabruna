@@ -31,7 +31,7 @@ export const authenticateSeller  = async (req, res, next) => {
             })
         }
 
-        req.user = decode
+        req.seller = decode
 
         next()
     }
