@@ -6,6 +6,28 @@ info:
 http:
   method: POST
   url: http://localhost:3000/api/product/createProduct
+  body:
+    type: multipart-form
+    data:
+      - name: title
+        type: text
+        value: "All Mighty Pain Tshirt "
+      - name: description
+        type: text
+        value: All Might Oversized Tshirt
+      - name: priceAmount
+        type: text
+        value: "599"
+      - name: priceCurrency
+        type: text
+        value: INR
+      - name: image
+        type: file
+        value:
+          - C:\Users\iamfo\Pictures\demo_images\pain-demo-tshirt-1.webp
+          - C:\Users\iamfo\Pictures\demo_images\pain-demo-tshirt-2.webp
+          - C:\Users\iamfo\Pictures\demo_images\pain-demo-tshirt-3.webp
+        contentType: multipart/mixed
   auth: inherit
 
 settings:
