@@ -7,7 +7,7 @@ const productApi = axios.create({
 
 export async function createProduct({}) {
      try{
-
+        const response = await productApi.post("", {})
      }
      catch(error){
         console.log(error.response?.data);
