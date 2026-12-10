@@ -18,5 +18,13 @@ export async function createProduct(formData) {
 }
 
 export async function getSellerProducts() {
-   
+   try{
+      const response = await productApi.get("/seller");
+      console.log(response.data);
+      return response.data
+   }
+   catch(error){
+      console.log(error.response?.data);
+      throw error
+   }
 }
