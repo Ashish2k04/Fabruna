@@ -16,3 +16,7 @@ export async function createProduct(formData) {
         throw error
      }
 }
+
+export async function getSellerProducts() {
+   
+}
