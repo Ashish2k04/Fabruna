@@ -9,6 +9,6 @@ export const useProduct = () => {
     }
 
     async function handleGetSellerProduct(){
-        
+        const data = await getSellerProducts();
     }
 }
