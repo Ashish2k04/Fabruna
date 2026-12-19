@@ -13,3 +13,4 @@ const productSlice = createSlice({
 })
 
 export const { setSellerProducts } = productSlice.actions;
+export default productSlice.reducer;
