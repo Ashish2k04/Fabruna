@@ -1,1 +1,9 @@
 import { createProduct, getSellerProducts } from "../services/product.api";
+
+export const useProduct = () => {
+
+    async function handleCreateProduct (formData) {
+        const data = await createProduct(formData);
+        
+    }
+}
