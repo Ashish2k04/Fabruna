@@ -8,7 +8,6 @@ export const useProduct = () => {
 
     async function handleCreateProduct (formData) {
         const data = await createProduct(formData);
-        console.log(data.product)
         return data.product
     }
 
