@@ -8,5 +8,7 @@ export const useProduct = () => {
         return data.product
     }
 
-    
+    async function handleGetSellerProduct(){
+        
+    }
 }
