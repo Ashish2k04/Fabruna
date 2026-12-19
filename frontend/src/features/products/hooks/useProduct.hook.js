@@ -16,4 +16,9 @@ export const useProduct = () => {
         dispatch(setSellerProducts(data.products));
         return data.products
     }
+
+    return {
+        handleCreateProduct,
+        handleGetSellerProduct
+    }
 }
