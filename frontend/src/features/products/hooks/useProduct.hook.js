@@ -1,4 +1,5 @@
 import { createProduct, getSellerProducts } from "../services/product.api";
+import { setSellerProducts } from "../state/product.slice";
 
 export const useProduct = () => {
 
