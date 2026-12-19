@@ -1,5 +1,4 @@
 import {createSlice} from '@reduxjs/toolkit';
-import { act } from 'react';
 
 const productSlice = createSlice({
     name: "product",
@@ -12,3 +11,5 @@ const productSlice = createSlice({
         }
     }
 })
+
+export const { setSellerProducts } = productSlice.actions;
