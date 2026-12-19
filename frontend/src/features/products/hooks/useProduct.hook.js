@@ -10,6 +10,7 @@ export const useProduct = () => {
 
     async function handleGetSellerProduct(){
         const data = await getSellerProducts();
+        console.log(data.products)
         return data.products
     }
 }
