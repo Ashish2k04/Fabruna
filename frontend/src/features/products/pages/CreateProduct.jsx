@@ -5,9 +5,9 @@ const CreateProduct = () => {
     const { handleCreateProduct } = useProduct();
 
   return (
-    <>
-    
-    </>
+    <div>
+        
+    </div>
   )
 }
 
