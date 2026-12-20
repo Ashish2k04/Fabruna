@@ -1,5 +1,7 @@
+import { useProduct } from "../hooks/useProducts"
 
 const CreateProduct = () => {
+    
   return (
     <>
     
