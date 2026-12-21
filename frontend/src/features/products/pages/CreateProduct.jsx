@@ -337,7 +337,7 @@ const CreateProduct = () => {
                   onChange={handleChange}
                   onBlur={() => handleBlur('description')}
                   placeholder="Describe materials, sizing, fit, and care details..."
-                  className={`w-full bg-transparent border-b pb-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors resize-y min-h-[120px] leading-relaxed ${getUnderlineClasses('description')}`}
+                  className={`w-full bg-transparent border-b pb-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors resize-y min-h-30 leading-relaxed ${getUnderlineClasses('description')}`}
                   aria-invalid={Boolean(touched.description && errors.description)}
                   aria-describedby={
                     touched.description && errors.description ? 'description-error' : undefined
