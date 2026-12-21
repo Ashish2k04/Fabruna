@@ -423,7 +423,7 @@ const CreateProduct = () => {
                     </select>
                     <svg
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-0 top-1/2 -translate-y-[65%] w-4 h-4 text-zinc-500"
+                      className="pointer-events-none absolute right-0 top-1/2 translate-y-[-65%] w-4 h-4 text-zinc-500"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
