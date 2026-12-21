@@ -265,28 +265,25 @@ const CreateProduct = () => {
     );
   };
 
-  const inputBaseClasses =
-    'w-full bg-transparent border text-white placeholder:text-neutral-500 text-sm px-4 py-3.5 outline-none transition-colors duration-200';
-
-  const getBorderClasses = (fieldName) =>
+  const getUnderlineClasses = (fieldName) =>
     touched[fieldName] && errors[fieldName]
-      ? 'border-neutral-400 focus:border-white'
-      : 'border-white/20 hover:border-white/40 focus:border-white';
+      ? 'border-red-500/80 focus:border-red-400'
+      : 'border-zinc-800 hover:border-zinc-600 focus:border-[#facc15]';
 
   const isMaxImagesReached = images.length >= MAX_IMAGES;
 
   return (
-    <main className="relative min-h-screen w-full bg-black text-white antialiased selection:bg-white selection:text-black">
+    <main className="relative min-h-screen w-full bg-[#0a0a0c] text-white font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#facc15] selection:text-black">
       <div className="w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-12 py-12 sm:py-16">
         {/* Header */}
-        <header className="pb-8 border-b border-white/10 mb-10">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-500 font-light mb-2">
+        <header className="pb-8 border-b border-zinc-800 mb-10">
+          <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#facc15] uppercase mb-2">
             Seller Studio
           </p>
-          <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white mb-2">
-            Create Product
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-white tracking-tight leading-tight">
+            Create Your <span className="text-[#facc15]">Product.</span>
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-400 font-light tracking-wide">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-light leading-relaxed">
             Provide product details and upload up to {MAX_IMAGES} images to prepare your listing.
           </p>
         </header>
@@ -295,17 +292,14 @@ const CreateProduct = () => {
         <form onSubmit={handleSubmit} noValidate className="space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             {/* Left Column – Product Details */}
-            <section className="lg:col-span-7 space-y-6">
+            <section className="lg:col-span-7 space-y-7">
               {/* Title */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <label
-                    htmlFor="title"
-                    className="block text-xs uppercase tracking-wider text-neutral-300 font-light"
-                  >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label htmlFor="title" className="block text-xs font-medium text-zinc-400">
                     Title
                   </label>
-                  <span className="text-[11px] text-neutral-500 font-light tabular-nums">
+                  <span className="text-[11px] text-zinc-500 tabular-nums">
                     {form.title.length} / 120
                   </span>
                 </div>
@@ -318,59 +312,56 @@ const CreateProduct = () => {
                   onChange={handleChange}
                   onBlur={() => handleBlur('title')}
                   placeholder="e.g., Oversized Wool Overcoat"
-                  className={`${inputBaseClasses} ${getBorderClasses('title')}`}
+                  className={`w-full bg-transparent border-b pb-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors ${getUnderlineClasses('title')}`}
                   aria-invalid={Boolean(touched.title && errors.title)}
                   aria-describedby={touched.title && errors.title ? 'title-error' : undefined}
                 />
                 {touched.title && errors.title && (
-                  <p id="title-error" role="alert" className="text-xs text-neutral-400 tracking-wide mt-1">
+                  <p id="title-error" role="alert" className="mt-1.5 text-[11px] text-red-400">
                     {errors.title}
                   </p>
                 )}
               </div>
 
               {/* Description */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <label
-                    htmlFor="description"
-                    className="block text-xs uppercase tracking-wider text-neutral-300 font-light"
-                  >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label htmlFor="description" className="block text-xs font-medium text-zinc-400">
                     Description
                   </label>
-                  <span className="text-[11px] text-neutral-500 font-light tabular-nums">
+                  <span className="text-[11px] text-zinc-500 tabular-nums">
                     {form.description.length} / 1000
                   </span>
                 </div>
                 <textarea
                   id="description"
                   name="description"
-                  rows={6}
+                  rows={5}
                   maxLength={1000}
                   value={form.description}
                   onChange={handleChange}
                   onBlur={() => handleBlur('description')}
                   placeholder="Describe materials, sizing, fit, and care details..."
-                  className={`${inputBaseClasses} resize-y min-h-[140px] leading-relaxed ${getBorderClasses('description')}`}
+                  className={`w-full bg-transparent border-b pb-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors resize-y min-h-[120px] leading-relaxed ${getUnderlineClasses('description')}`}
                   aria-invalid={Boolean(touched.description && errors.description)}
                   aria-describedby={
                     touched.description && errors.description ? 'description-error' : undefined
                   }
                 />
                 {touched.description && errors.description && (
-                  <p id="description-error" role="alert" className="text-xs text-neutral-400 tracking-wide mt-1">
+                  <p id="description-error" role="alert" className="mt-1.5 text-[11px] text-red-400">
                     {errors.description}
                   </p>
                 )}
               </div>
 
               {/* Pricing Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-7">
                 {/* Price Amount */}
-                <div className="sm:col-span-2 space-y-2">
+                <div className="sm:col-span-2">
                   <label
                     htmlFor="priceAmount"
-                    className="block text-xs uppercase tracking-wider text-neutral-300 font-light"
+                    className="block text-xs font-medium text-zinc-400 mb-1.5"
                   >
                     Price Amount
                   </label>
@@ -385,24 +376,28 @@ const CreateProduct = () => {
                     onChange={handleChange}
                     onBlur={() => handleBlur('priceAmount')}
                     placeholder="0.00"
-                    className={`${inputBaseClasses} tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${getBorderClasses('priceAmount')}`}
+                    className={`w-full bg-transparent border-b pb-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${getUnderlineClasses('priceAmount')}`}
                     aria-invalid={Boolean(touched.priceAmount && errors.priceAmount)}
                     aria-describedby={
                       touched.priceAmount && errors.priceAmount ? 'priceAmount-error' : undefined
                     }
                   />
                   {touched.priceAmount && errors.priceAmount && (
-                    <p id="priceAmount-error" role="alert" className="text-xs text-neutral-400 tracking-wide mt-1">
+                    <p
+                      id="priceAmount-error"
+                      role="alert"
+                      className="mt-1.5 text-[11px] text-red-400"
+                    >
                       {errors.priceAmount}
                     </p>
                   )}
                 </div>
 
                 {/* Price Currency */}
-                <div className="sm:col-span-1 space-y-2">
+                <div className="sm:col-span-1">
                   <label
                     htmlFor="priceCurrency"
-                    className="block text-xs uppercase tracking-wider text-neutral-300 font-light"
+                    className="block text-xs font-medium text-zinc-400 mb-1.5"
                   >
                     Currency
                   </label>
@@ -413,7 +408,7 @@ const CreateProduct = () => {
                       value={form.priceCurrency}
                       onChange={handleChange}
                       onBlur={() => handleBlur('priceCurrency')}
-                      className={`${inputBaseClasses} appearance-none pr-10 cursor-pointer bg-black ${getBorderClasses('priceCurrency')}`}
+                      className={`w-full bg-[#0a0a0c] border-b pb-2.5 pr-7 text-sm text-white focus:outline-none transition-colors appearance-none cursor-pointer ${getUnderlineClasses('priceCurrency')}`}
                       aria-invalid={Boolean(touched.priceCurrency && errors.priceCurrency)}
                       aria-describedby={
                         touched.priceCurrency && errors.priceCurrency
@@ -422,14 +417,18 @@ const CreateProduct = () => {
                       }
                     >
                       {CURRENCIES.map((currency) => (
-                        <option key={currency.code} value={currency.code} className="bg-black text-white">
+                        <option
+                          key={currency.code}
+                          value={currency.code}
+                          className="bg-[#0a0a0c] text-white"
+                        >
                           {currency.code}
                         </option>
                       ))}
                     </select>
                     <svg
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400"
+                      className="pointer-events-none absolute right-0 top-1/2 -translate-y-[65%] w-4 h-4 text-zinc-500"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -443,7 +442,11 @@ const CreateProduct = () => {
                     </svg>
                   </div>
                   {touched.priceCurrency && errors.priceCurrency && (
-                    <p id="priceCurrency-error" role="alert" className="text-xs text-neutral-400 tracking-wide mt-1">
+                    <p
+                      id="priceCurrency-error"
+                      role="alert"
+                      className="mt-1.5 text-[11px] text-red-400"
+                    >
                       {errors.priceCurrency}
                     </p>
                   )}
@@ -456,11 +459,11 @@ const CreateProduct = () => {
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="product-images"
-                  className="block text-xs uppercase tracking-wider text-neutral-300 font-light"
+                  className="block text-xs font-medium text-zinc-400"
                 >
                   Images
                 </label>
-                <span className="text-[11px] text-neutral-500 font-light tabular-nums">
+                <span className="text-[11px] text-zinc-500 tabular-nums">
                   {images.length} / {MAX_IMAGES}
                 </span>
               </div>
@@ -499,19 +502,21 @@ const CreateProduct = () => {
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 aria-disabled={isMaxImagesReached}
-                className={`border border-dashed px-6 py-10 text-center transition-colors duration-200 focus:outline-none focus-visible:border-white ${
+                className={`border border-dashed rounded-sm px-6 py-10 text-center transition-colors duration-200 focus:outline-none focus-visible:border-[#facc15] ${
                   isMaxImagesReached
-                    ? 'border-white/15 opacity-50 cursor-not-allowed'
+                    ? 'border-zinc-800/60 opacity-50 cursor-not-allowed'
                     : isDragging
-                      ? 'border-white bg-white/[0.04] cursor-pointer'
+                      ? 'border-[#facc15] bg-[#facc15]/5 cursor-pointer'
                       : errors.images
-                        ? 'border-neutral-400 hover:border-white cursor-pointer'
-                        : 'border-white/25 hover:border-white/60 cursor-pointer'
+                        ? 'border-red-500/70 hover:border-red-400 cursor-pointer'
+                        : 'border-zinc-800 hover:border-[#facc15]/70 cursor-pointer'
                 }`}
               >
                 <svg
                   aria-hidden="true"
-                  className="w-6 h-6 mx-auto mb-3 text-neutral-400"
+                  className={`w-6 h-6 mx-auto mb-3 transition-colors ${
+                    isDragging ? 'text-[#facc15]' : 'text-zinc-500'
+                  }`}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -519,22 +524,22 @@ const CreateProduct = () => {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth="1.25"
+                    strokeWidth="1.5"
                     d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 15V4m0 0L8 8m4-4l4 4"
                   />
                 </svg>
-                <p className="text-sm font-light text-white mb-1">
+                <p className="text-sm font-medium text-white mb-1">
                   {isMaxImagesReached
                     ? `Maximum of ${MAX_IMAGES} images reached`
                     : 'Click to upload or drag & drop'}
                 </p>
-                <p className="text-[11px] text-neutral-500 font-light tracking-wide">
+                <p className="text-[11px] text-zinc-500 font-light">
                   JPG, PNG, WEBP, or GIF · Max 5MB each
                 </p>
               </div>
 
               {errors.images && (
-                <p id="images-error" role="alert" className="text-xs text-neutral-400 tracking-wide">
+                <p id="images-error" role="alert" className="text-[11px] text-red-400">
                   {errors.images}
                 </p>
               )}
@@ -545,7 +550,7 @@ const CreateProduct = () => {
                   {images.map((img, index) => (
                     <div
                       key={img.id}
-                      className="group relative aspect-square border border-white/20 bg-neutral-950 overflow-hidden"
+                      className="group relative aspect-square border border-zinc-800 rounded-sm bg-zinc-950 overflow-hidden"
                     >
                       <img
                         src={img.preview}
@@ -553,7 +558,7 @@ const CreateProduct = () => {
                         className="w-full h-full object-cover"
                       />
                       {index === 0 && (
-                        <span className="absolute bottom-1.5 left-1.5 bg-black/85 border border-white/25 text-white text-[10px] uppercase tracking-wider px-1.5 py-0.5 font-light">
+                        <span className="absolute bottom-1.5 left-1.5 bg-[#facc15] text-black text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-sm">
                           Cover
                         </span>
                       )}
@@ -561,7 +566,7 @@ const CreateProduct = () => {
                         type="button"
                         onClick={() => handleRemoveImage(img.id)}
                         aria-label={`Remove image ${index + 1}`}
-                        className="absolute top-1.5 right-1.5 w-6 h-6 flex items-center justify-center bg-black/85 border border-white/25 text-white hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                        className="absolute top-1.5 right-1.5 w-6 h-6 flex items-center justify-center rounded-sm bg-[#0a0a0c]/90 border border-zinc-700 text-zinc-300 hover:border-[#facc15] hover:text-[#facc15] transition-colors cursor-pointer focus:outline-none focus-visible:border-[#facc15]"
                       >
                         <svg
                           aria-hidden="true"
@@ -583,7 +588,7 @@ const CreateProduct = () => {
                 </div>
               )}
 
-              <p className="text-[11px] text-neutral-500 font-light tracking-wide leading-relaxed">
+              <p className="text-[11px] text-zinc-500 font-light leading-relaxed">
                 The first uploaded image is used as the primary product cover.
               </p>
             </section>
@@ -593,16 +598,30 @@ const CreateProduct = () => {
           {submittedNotice && (
             <div
               role="status"
-              className="border border-white/40 bg-white/[0.03] px-4 py-3.5 flex items-start justify-between gap-4"
+              className="p-3 bg-yellow-950/40 border border-[#facc15]/60 rounded-sm text-[#facc15] text-xs flex items-start justify-between gap-3"
             >
-              <p className="text-xs text-white font-light tracking-wide leading-relaxed">
-                {submittedNotice}
-              </p>
+              <div className="flex items-start gap-2">
+                <svg
+                  aria-hidden="true"
+                  className="w-4 h-4 shrink-0 text-[#facc15] mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span className="leading-relaxed">{submittedNotice}</span>
+              </div>
               <button
                 type="button"
                 onClick={() => setSubmittedNotice('')}
                 aria-label="Dismiss notice"
-                className="text-neutral-400 hover:text-white transition-colors shrink-0 cursor-pointer focus:outline-none"
+                className="text-[#facc15]/70 hover:text-[#facc15] transition-colors shrink-0 cursor-pointer focus:outline-none"
               >
                 <svg
                   aria-hidden="true"
@@ -623,27 +642,20 @@ const CreateProduct = () => {
           )}
 
           {/* Actions */}
-          <div className="pt-8 border-t border-white/10 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="pt-8 border-t border-zinc-800 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4">
             <button
               type="button"
               onClick={handleReset}
-              className="h-12 px-8 border border-white/20 hover:border-white/60 bg-transparent text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:border-white"
+              className="py-3.5 px-8 border border-zinc-800 hover:border-zinc-600 bg-transparent rounded-sm text-sm font-medium uppercase tracking-wide text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:border-zinc-500"
             >
               Reset Form
             </button>
 
-            {/* Submit Button with Water-Fill Hover Effect matching Login.tsx */}
             <button
               type="submit"
-              className="group relative w-full sm:w-64 h-12 overflow-hidden border border-white bg-transparent text-sm font-medium tracking-widest uppercase text-white transition-colors duration-500 ease-out focus:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
+              className="w-full sm:w-64 bg-[#facc15] hover:bg-[#eab308] active:scale-[0.99] text-black font-bold py-3.5 px-6 rounded-sm transition-all duration-200 cursor-pointer text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#facc15]/50"
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-white translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 pointer-events-none"
-              />
-              <span className="relative z-10 transition-colors duration-500 ease-out group-hover:text-black group-focus-visible:text-black">
-                Create Product
-              </span>
+              Create Product
             </button>
           </div>
         </form>
