@@ -8,13 +8,10 @@ const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif
 
 const CURRENCIES = [
   { code: 'USD', label: 'USD — US Dollar' },
-  { code: 'INR', label: 'INR — Indian Rupee' },
   { code: 'EUR', label: 'EUR — Euro' },
   { code: 'GBP', label: 'GBP — British Pound' },
-  { code: 'AED', label: 'AED — UAE Dirham' },
-  { code: 'CAD', label: 'CAD — Canadian Dollar' },
-  { code: 'AUD', label: 'AUD — Australian Dollar' },
   { code: 'JPY', label: 'JPY — Japanese Yen' },
+  { code: 'INR', label: 'INR — Indian Rupee' },
 ];
 
 const INITIAL_FORM = {
