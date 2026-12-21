@@ -7,18 +7,18 @@ const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 const CURRENCIES = [
+  { code: 'INR', label: 'INR — Indian Rupee' },
   { code: 'USD', label: 'USD — US Dollar' },
   { code: 'EUR', label: 'EUR — Euro' },
   { code: 'GBP', label: 'GBP — British Pound' },
   { code: 'JPY', label: 'JPY — Japanese Yen' },
-  { code: 'INR', label: 'INR — Indian Rupee' },
 ];
 
 const INITIAL_FORM = {
   title: '',
   description: '',
   priceAmount: '',
-  priceCurrency: 'USD',
+  priceCurrency: 'INR',
 };
 
 const CreateProduct = () => {
