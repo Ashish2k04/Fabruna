@@ -1,4 +1,4 @@
-import { useProduct } from "../hooks/useProducts"
+import { useProduct } from "../hooks/useProduct.hook"
 
 const CreateProduct = () => {
     
@@ -6,7 +6,7 @@ const CreateProduct = () => {
 
   return (
     <div>
-        
+        Hello from create Product
     </div>
   )
 }
