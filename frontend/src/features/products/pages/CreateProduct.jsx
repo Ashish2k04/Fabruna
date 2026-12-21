@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-// API integration intentionally omitted — uncomment when ready to connect:
+
 // import { useProduct } from '../hooks/useProduct.hook';
 
 const MAX_IMAGES = 5;
