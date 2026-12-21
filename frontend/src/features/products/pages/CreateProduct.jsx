@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import { useProduct } from '../hooks/useProduct.hook';
 
 const MAX_IMAGES = 5;
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
