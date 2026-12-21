@@ -21,7 +21,7 @@ const INITIAL_FORM = {
 };
 
 const CreateProduct = () => {
-  // const { handleCreateProduct } = useProduct();
+  const { handleCreateProduct } = useProduct();
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [images, setImages] = useState([]); // Array<{ id, file, preview }>
