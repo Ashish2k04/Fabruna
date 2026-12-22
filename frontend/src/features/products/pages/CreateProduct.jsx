@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import { useProduct } from '../hooks/useProduct.hook';
 
 const MAX_IMAGES = 5;
@@ -21,6 +22,7 @@ const INITIAL_FORM = {
 };
 
 const CreateProduct = () => {
+  const navigate = useNavigate();
   const { handleCreateProduct } = useProduct();
 
   const [form, setForm] = useState(INITIAL_FORM);
@@ -28,7 +30,8 @@ const CreateProduct = () => {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isDragging, setIsDragging] = useState(false);
-  const [submittedNotice, setSubmittedNotice] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   const fileInputRef = useRef(null);
   const imagesRef = useRef(images);
@@ -98,7 +101,7 @@ const CreateProduct = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    if (submittedNotice) setSubmittedNotice('');
+    if (serverError) setServerError('');
 
     if (touched[name]) {
       setErrors((prev) => ({
@@ -120,7 +123,7 @@ const CreateProduct = () => {
     const incoming = Array.from(fileList || []);
     if (incoming.length === 0) return;
 
-    if (submittedNotice) setSubmittedNotice('');
+    if (serverError) setServerError('');
     setTouched((prev) => ({ ...prev, images: true }));
 
     const remainingSlots = MAX_IMAGES - images.length;
@@ -200,7 +203,7 @@ const CreateProduct = () => {
     }
     const nextImages = images.filter((img) => img.id !== id);
     setImages(nextImages);
-    if (submittedNotice) setSubmittedNotice('');
+    if (serverError) setServerError('');
 
     if (touched.images) {
       setErrors((prev) => ({ ...prev, images: validateImages(nextImages) }));
@@ -215,13 +218,13 @@ const CreateProduct = () => {
     setImages([]);
     setErrors({});
     setTouched({});
-    setSubmittedNotice('');
+    setServerError('');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const nextTouched = {
@@ -244,7 +247,7 @@ const CreateProduct = () => {
 
     const hasErrors = Object.values(nextErrors).some(Boolean);
     if (hasErrors) {
-      setSubmittedNotice('');
+      setServerError('');
       const firstErrorField = ['title', 'description', 'priceAmount', 'priceCurrency'].find(
         (field) => nextErrors[field]
       );
@@ -255,10 +258,32 @@ const CreateProduct = () => {
       return;
     }
 
-    // Form is valid — UI only, no API integration
-    setSubmittedNotice(
-      `"${form.title.trim()}" validated successfully (${form.priceCurrency} ${Number(form.priceAmount).toFixed(2)}, ${images.length} ${images.length === 1 ? 'image' : 'images'}). Ready for API integration.`
-    );
+    const formData = new FormData();
+    formData.append('title', form.title.trim());
+    formData.append('description', form.description.trim());
+    formData.append('priceAmount', String(form.priceAmount).trim());
+    formData.append('priceCurrency', form.priceCurrency);
+    images.forEach((img) => {
+      formData.append('image', img.file);
+    });
+
+    setIsSubmitting(true);
+    setServerError('');
+
+    try {
+      await handleCreateProduct(formData);
+      navigate('/');
+    } catch (err) {
+      const apiError = err?.response?.data;
+      setServerError(
+        apiError?.errors?.[0]?.msg ||
+          apiError?.message ||
+          err?.message ||
+          'Failed to create product. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const getUnderlineClasses = (fieldName) =>
@@ -590,16 +615,16 @@ const CreateProduct = () => {
             </section>
           </div>
 
-          {/* Validation Success Feedback */}
-          {submittedNotice && (
+          {/* Server Error Feedback */}
+          {serverError && (
             <div
-              role="status"
-              className="p-3 bg-yellow-950/40 border border-[#facc15]/60 rounded-sm text-[#facc15] text-xs flex items-start justify-between gap-3"
+              role="alert"
+              className="p-3 bg-red-950/50 border border-red-800/60 rounded-sm text-red-300 text-xs flex items-start justify-between gap-3"
             >
               <div className="flex items-start gap-2">
                 <svg
                   aria-hidden="true"
-                  className="w-4 h-4 shrink-0 text-[#facc15] mt-0.5"
+                  className="w-4 h-4 shrink-0 text-red-400 mt-0.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -608,16 +633,16 @@ const CreateProduct = () => {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="2"
-                    d="M5 13l4 4L19 7"
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                <span className="leading-relaxed">{submittedNotice}</span>
+                <span className="leading-relaxed">{serverError}</span>
               </div>
               <button
                 type="button"
-                onClick={() => setSubmittedNotice('')}
-                aria-label="Dismiss notice"
-                className="text-[#facc15]/70 hover:text-[#facc15] transition-colors shrink-0 cursor-pointer focus:outline-none"
+                onClick={() => setServerError('')}
+                aria-label="Dismiss error"
+                className="text-red-300/70 hover:text-red-200 transition-colors shrink-0 cursor-pointer focus:outline-none"
               >
                 <svg
                   aria-hidden="true"
@@ -642,16 +667,44 @@ const CreateProduct = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="py-3.5 px-8 border border-zinc-800 hover:border-zinc-600 bg-transparent rounded-sm text-sm font-medium uppercase tracking-wide text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:border-zinc-500"
+              disabled={isSubmitting}
+              className="py-3.5 px-8 border border-zinc-800 hover:border-zinc-600 bg-transparent rounded-sm text-sm font-medium uppercase tracking-wide text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:border-zinc-500"
             >
               Reset Form
             </button>
 
             <button
               type="submit"
-              className="w-full sm:w-64 bg-[#facc15] hover:bg-[#eab308] active:scale-[0.99] text-black font-bold py-3.5 px-6 rounded-sm transition-all duration-200 cursor-pointer text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#facc15]/50"
+              disabled={isSubmitting}
+              className="w-full sm:w-64 bg-[#facc15] hover:bg-[#eab308] active:scale-[0.99] text-black font-bold py-3.5 px-6 rounded-sm transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#facc15]/50"
             >
-              Create Product
+              {isSubmitting ? (
+                <>
+                  <svg
+                    aria-hidden="true"
+                    className="animate-spin h-4 w-4 text-black"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v8H4z"
+                    />
+                  </svg>
+                  <span>Creating...</span>
+                </>
+              ) : (
+                <span>Create Product</span>
+              )}
             </button>
           </div>
         </form>
