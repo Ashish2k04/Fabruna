@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../hooks/useAuth.hook';
 
@@ -96,7 +96,7 @@ const Register = () => {
         isSeller: formData.isSeller,
       });
 
-      navigate("/")
+      navigate('/');
 
       setSuccessMessage('Registration successful! Welcome to Fabruna.');
     } catch (err) {
@@ -110,58 +110,32 @@ const Register = () => {
     window.location.href = '/api/auth/google';
   };
 
-
   return (
-    <div className="relative min-h-screen lg:h-screen w-full bg-[#0a0a0c] text-white font-['Plus_Jakarta_Sans',sans-serif] flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden selection:bg-[#facc15] selection:text-black">
+    <div className="relative min-h-screen w-full bg-[#faf8f4] text-[#1c1b18] font-['Plus_Jakarta_Sans',sans-serif] flex flex-col lg:flex-row selection:bg-[#1c1b18] selection:text-[#faf8f4]">
 
       {/* ============================================================== */}
-      {/* MOBILE ONLY BACKGROUND: Model behind the form with low opacity */}
+      {/* DESKTOP LEFT SIDE: Warm Editorial Model Showcase               */}
       {/* ============================================================== */}
-      <div className="absolute inset-0 z-0 lg:hidden overflow-hidden pointer-events-none">
-        <img
-          src="/fabruna_model_female.jpg"
-          alt="Fabruna Fashion Background"
-          className="w-full h-full object-cover object-top opacity-20 filter brightness-[0.7] contrast-[1.15]"
-        />
-        {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/90 via-[#0a0a0c]/85 to-[#0a0a0c]" />
-      </div>
+      <section className="hidden lg:flex relative w-1/2 min-h-screen shrink-0 bg-[#e9e3d8] overflow-hidden flex-col justify-end p-10 xl:p-14">
 
-      {/* ============================================================== */}
-      {/* DESKTOP LEFT SIDE: Female Model Showcase (Hidden on mobile)    */}
-      {/* ============================================================== */}
-      <section className="hidden lg:flex relative w-[42%] xl:w-[40%] h-full shrink-0 bg-black overflow-hidden flex-col justify-between p-10 lg:p-12 z-10">
-
-        {/* Model Background Image on Desktop */}
+        {/* Editorial Model Image */}
         <div className="absolute inset-0 w-full h-full pointer-events-none">
           <img
-            src="/fabruna_model_female.jpg"
-            alt="Fabruna Women's Fashion Model"
-            className="w-full h-full object-cover object-top filter brightness-[0.85] contrast-[1.1] scale-100"
+            src="/fabruna_model_editorial.jpg"
+            alt="Fabruna Women's Editorial Fashion Model"
+            className="w-full h-full object-cover object-center"
           />
-          {/* Subtle dark vignettes for contrast */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0a0a0c] opacity-70" />
-        </div>
-
-        {/* Brand Logo at Top Left */}
-        <div className="relative z-20">
-          <Link to="/" className="inline-block group">
-            <img
-              src="/Fabruna-Logo.png"
-              alt="Fabruna"
-              className="h-10 w-auto object-contain"
-            />
-          </Link>
+          {/* Subtle bottom scrim for readable serif text */}
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
         </div>
 
         {/* Editorial Text at Bottom Left */}
-        <div className="relative z-20 max-w-sm">
-          <h2 className="text-3xl lg:text-[40px] font-extrabold text-white tracking-tight leading-[1.12]">
+        <div className="relative z-10 max-w-md">
+          <h2 className="font-['Playfair_Display',Georgia,serif] text-4xl xl:text-[50px] font-normal text-white tracking-tight leading-[1.08]">
             Define your <br />
-            <span className="text-[#facc15]">aesthetic.</span>
+            <span className="italic">aesthetic.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-3 font-light leading-relaxed">
+          <p className="text-xs sm:text-[13px] text-white/85 mt-3.5 font-light leading-relaxed max-w-xs">
             Join the exclusive movement of creators and brands redefining the modern fashion landscape.
           </p>
         </div>
@@ -171,35 +145,35 @@ const Register = () => {
       {/* ============================================================== */}
       {/* RIGHT SIDE (OR FULL ON MOBILE): Registration Form              */}
       {/* ============================================================== */}
-      <section className="w-full lg:w-[58%] xl:w-[60%] flex-1 flex flex-col justify-center items-center px-6 sm:px-12 lg:px-16 xl:px-24 py-10 lg:py-4 relative z-10">
+      <section className="w-full lg:w-1/2 flex-1 flex flex-col justify-center items-center px-6 sm:px-12 lg:px-16 xl:px-20 py-12 lg:py-10 bg-[#faf8f4]">
 
-        <div className="w-full max-w-[420px] mx-auto">
+        <div className="w-full max-w-[400px] mx-auto">
 
-          {/* Mobile Brand Logo Header (Visible only on mobile/tablet) */}
-          <div className="lg:hidden mb-6">
+          {/* Mobile Brand Logo Header */}
+          <div className="lg:hidden mb-8">
             <Link to="/" className="inline-block">
               <img
-                src="/favicon.png"
+                src="/Fabruna-Logo.png"
                 alt="Fabruna"
-                className="h-10 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
             </Link>
           </div>
 
           {/* Header */}
-          <div className="mb-6 sm:mb-7">
-            <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#facc15] uppercase mb-1.5">
+          <div className="mb-8">
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[#9b8f7e] uppercase mb-2.5">
               WELCOME TO FABRUNA
             </p>
-            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="font-['Playfair_Display',Georgia,serif] text-[32px] sm:text-[38px] font-normal text-[#1c1b18] tracking-tight leading-tight">
               Elevate Your Style
             </h1>
           </div>
 
           {/* Feedback Alerts */}
           {serverError && (
-            <div className="mb-4 p-2.5 bg-red-950/50 border border-red-800/60 rounded text-red-300 text-xs flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="mb-5 p-3 bg-[#fdf2f2] border border-[#e6baba] text-[#8b2c2c] text-xs flex items-center gap-2">
+              <svg className="w-4 h-4 shrink-0 text-[#b42318]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span>{serverError}</span>
@@ -207,8 +181,8 @@ const Register = () => {
           )}
 
           {successMessage && (
-            <div className="mb-4 p-2.5 bg-yellow-950/50 border border-[#facc15]/60 rounded text-[#facc15] text-xs flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0 text-[#facc15]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="mb-5 p-3 bg-[#f3efe7] border border-[#d6cfc2] text-[#3a362f] text-xs flex items-center gap-2">
+              <svg className="w-4 h-4 shrink-0 text-[#1c1b18]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
               <span>{successMessage}</span>
@@ -216,13 +190,13 @@ const Register = () => {
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
 
             {/* 1. Full Name */}
             <div>
               <label
                 htmlFor="fullname"
-                className="block text-xs font-medium text-zinc-400 mb-1"
+                className="block text-[10px] font-medium tracking-[0.16em] text-[#7a746c] uppercase mb-1.5"
               >
                 Full Name
               </label>
@@ -233,10 +207,10 @@ const Register = () => {
                 value={formData.fullname}
                 onChange={handleChange}
                 placeholder="e.g. John Doe"
-                className="w-full bg-transparent border-b border-zinc-800 pb-2 text-sm text-white placeholder:text-zinc-600 focus:border-[#facc15] focus:outline-none transition-colors"
+                className="w-full bg-transparent border-b border-[#ded9d0] pb-2.5 text-sm text-[#1c1b18] placeholder:text-[#a8a298] focus:border-[#1c1b18] focus:outline-none transition-colors"
               />
               {errors.fullname && (
-                <p className="mt-1 text-[11px] text-red-400">{errors.fullname}</p>
+                <p className="mt-1.5 text-[11px] text-[#b42318]">{errors.fullname}</p>
               )}
             </div>
 
@@ -244,12 +218,12 @@ const Register = () => {
             <div>
               <label
                 htmlFor="contact"
-                className="block text-xs font-medium text-zinc-400 mb-1"
+                className="block text-[10px] font-medium tracking-[0.16em] text-[#7a746c] uppercase mb-1.5"
               >
                 Contact Number
               </label>
-              <div className="flex items-center border-b border-zinc-800 focus-within:border-[#facc15] transition-colors pb-2">
-                <span className="text-sm font-medium text-zinc-400 mr-2 select-none shrink-0">
+              <div className="flex items-center border-b border-[#ded9d0] focus-within:border-[#1c1b18] transition-colors pb-2.5">
+                <span className="text-sm font-normal text-[#7a746c] mr-2 select-none shrink-0">
                   +91
                 </span>
                 <input
@@ -261,11 +235,11 @@ const Register = () => {
                   value={formData.contact}
                   onChange={handleChange}
                   placeholder="98765 43210"
-                  className="w-full bg-transparent text-sm text-white placeholder:text-zinc-600 focus:outline-none"
+                  className="w-full bg-transparent text-sm text-[#1c1b18] placeholder:text-[#a8a298] focus:outline-none"
                 />
               </div>
               {errors.contact && (
-                <p className="mt-1 text-[11px] text-red-400">{errors.contact}</p>
+                <p className="mt-1.5 text-[11px] text-[#b42318]">{errors.contact}</p>
               )}
             </div>
 
@@ -273,7 +247,7 @@ const Register = () => {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-medium text-zinc-400 mb-1"
+                className="block text-[10px] font-medium tracking-[0.16em] text-[#7a746c] uppercase mb-1.5"
               >
                 Email Address
               </label>
@@ -284,10 +258,10 @@ const Register = () => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="hello@example.com"
-                className="w-full bg-transparent border-b border-zinc-800 pb-2 text-sm text-white placeholder:text-zinc-600 focus:border-[#facc15] focus:outline-none transition-colors"
+                className="w-full bg-transparent border-b border-[#ded9d0] pb-2.5 text-sm text-[#1c1b18] placeholder:text-[#a8a298] focus:border-[#1c1b18] focus:outline-none transition-colors"
               />
               {errors.email && (
-                <p className="mt-1 text-[11px] text-red-400">{errors.email}</p>
+                <p className="mt-1.5 text-[11px] text-[#b42318]">{errors.email}</p>
               )}
             </div>
 
@@ -295,11 +269,11 @@ const Register = () => {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-medium text-zinc-400 mb-1"
+                className="block text-[10px] font-medium tracking-[0.16em] text-[#7a746c] uppercase mb-1.5"
               >
                 Password
               </label>
-              <div className="relative flex items-center border-b border-zinc-800 focus-within:border-[#facc15] transition-colors pb-2">
+              <div className="relative flex items-center border-b border-[#ded9d0] focus-within:border-[#1c1b18] transition-colors pb-2.5">
                 <input
                   id="password"
                   name="password"
@@ -307,13 +281,13 @@ const Register = () => {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-transparent text-sm text-white placeholder:text-zinc-600 focus:outline-none tracking-wider pr-8"
+                  className="w-full bg-transparent text-sm text-[#1c1b18] placeholder:text-[#a8a298] focus:outline-none tracking-wider pr-8"
                 />
                 <button
                   type="button"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-0 text-zinc-500 hover:text-[#facc15] transition-colors focus:outline-none"
+                  className="absolute right-0 text-[#9c968d] hover:text-[#1c1b18] transition-colors focus:outline-none cursor-pointer"
                 >
                   {showPassword ? (
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -328,12 +302,12 @@ const Register = () => {
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-1 text-[11px] text-red-400">{errors.password}</p>
+                <p className="mt-1.5 text-[11px] text-[#b42318]">{errors.password}</p>
               )}
             </div>
 
             {/* 5. Checkbox: Register as seller */}
-            <div className="pt-2">
+            <div className="pt-1">
               <label className="flex items-center gap-2.5 cursor-pointer select-none group">
                 <input
                   id="isSeller"
@@ -341,24 +315,24 @@ const Register = () => {
                   type="checkbox"
                   checked={formData.isSeller}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded-sm border-zinc-700 bg-zinc-900 text-[#facc15] accent-[#facc15] focus:ring-0 focus:ring-offset-0 cursor-pointer"
+                  className="w-3.5 h-3.5 rounded-none border border-[#d6d0c6] bg-white accent-[#1c1b18] focus:ring-0 focus:ring-offset-0 cursor-pointer"
                 />
-                <span className="text-xs text-zinc-300 group-hover:text-white transition-colors">
+                <span className="text-[10px] font-medium tracking-[0.14em] text-[#7a746c] group-hover:text-[#1c1b18] uppercase transition-colors">
                   Register as seller
                 </span>
               </label>
             </div>
 
             {/* 6. Sign Up Button */}
-            <div className="pt-3">
+            <div className="pt-2">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#facc15] hover:bg-[#eab308] active:scale-[0.99] text-black font-bold py-3.5 px-4 rounded-sm transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/20"
+                className="w-full bg-[#1c1b18] hover:bg-[#2d2b26] active:scale-[0.99] text-[#faf8f4] font-medium py-3.5 px-4 rounded-none transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
-                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-black" fill="none" viewBox="0 0 24 24">
+                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-[#faf8f4]" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                     </svg>
@@ -371,19 +345,19 @@ const Register = () => {
             </div>
 
             {/* Divider */}
-            <div className="relative flex items-center justify-center pt-1">
-              <div className="border-t border-zinc-800 w-full" />
-              <span className="bg-[#0a0a0c] px-3 text-[11px] uppercase tracking-wider text-zinc-500 shrink-0">
+            <div className="relative flex items-center justify-center py-0.5">
+              <div className="border-t border-[#ece7de] w-full" />
+              <span className="bg-[#faf8f4] px-3 text-[10px] uppercase tracking-[0.18em] text-[#a8a298] shrink-0">
                 or
               </span>
-              <div className="border-t border-zinc-800 w-full" />
+              <div className="border-t border-[#ece7de] w-full" />
             </div>
 
             {/* Google OAuth Button */}
             <button
               type="button"
               onClick={handleGoogleAuth}
-              className="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-[#F8F9FA] border border-[#747775] text-[#1F1F1F] py-3 px-3 rounded-md transition-all duration-200 text-sm leading-5 font-medium cursor-pointer"
+              className="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-[#f4f1eb] border border-[#e5e0d7] text-[#1c1b18] py-3 px-4 rounded-none transition-colors duration-200 text-xs font-medium tracking-wide cursor-pointer"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -406,14 +380,13 @@ const Register = () => {
               <span>Continue with Google</span>
             </button>
 
-
-            {/* 7. Already have an account? signin */}
-            <div className="text-center pt-2">
-              <p className="text-xs text-zinc-400 font-light">
+            {/* 7. Already have an account? Sign in */}
+            <div className="text-center pt-1">
+              <p className="text-xs text-[#7a746c] font-light">
                 Already have an account?{' '}
                 <Link
                   to="/login"
-                  className="text-white hover:text-[#facc15] font-medium underline underline-offset-4 decoration-zinc-700 hover:decoration-[#facc15] transition-colors ml-0.5"
+                  className="text-[#1c1b18] hover:text-[#6e6659] font-medium underline underline-offset-4 decoration-[#cfc9bf] hover:decoration-[#1c1b18] transition-colors ml-0.5"
                 >
                   Sign in
                 </Link>
