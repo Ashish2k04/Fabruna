@@ -272,7 +272,7 @@ const CreateProduct = () => {
 
     try {
       await handleCreateProduct(formData);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       const apiError = err?.response?.data;
       setServerError(
