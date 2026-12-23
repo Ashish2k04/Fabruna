@@ -27,7 +27,7 @@ export const routes = createBrowserRouter([
             },
             {
                 element: <Dashboard />,
-                path: "/dashboard"
+                path: "/seller/dashboard"
             },
         ]
     }
