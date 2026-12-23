@@ -106,7 +106,7 @@ async function googleAuthCallback(req, res, next) {
 
     
 
-    res.redirect("http://localhost:5173/dashboard");
+    res.redirect("http://localhost:5173/seller/dashboard");
 }
 
 export { register, login, googleAuthCallback };   
