@@ -23,7 +23,12 @@ export const routes = createBrowserRouter([
         path: "/dashboard"
     },
     {
-        element: <CreateProduct />,
-        path: "/seller/create-product"
+        path: "/seller",
+        children: [
+            {
+                path: "/create-product",
+                element: <CreateProduct />
+            }
+        ]
     }
 ]);
