@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux'
 
 const Dashboard = () => {
     const { handleGetSellerProduct } = useProduct();
-    
+    const sellerProducts = useSelector(state => state.product.sellerProducts);
 
     useEffect(()=> {
       handleGetSellerProduct();
