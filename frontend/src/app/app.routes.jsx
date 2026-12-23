@@ -19,10 +19,6 @@ export const routes = createBrowserRouter([
         path: "/login"
     },
     {
-        element: <Dashboard />,
-        path: "/dashboard"
-    },
-    {
         path: "/seller",
         children: [
             {
