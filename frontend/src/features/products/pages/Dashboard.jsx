@@ -4,6 +4,11 @@ import { useProduct } from '../hooks/useProduct.hook'
 
 const Dashboard = () => {
     const { handleGetSellerProduct } = useProduct();
+
+    useEffect(()=> {
+      handleGetSellerProduct();
+    }, [])
+    
   return (
     <div>Dashboard</div>
   )
