@@ -9,6 +9,7 @@ const Dashboard = () => {
 
     useEffect(()=> {
       handleGetSellerProduct();
+      console.log("SellerProducts for useSelector", sellerProducts)
     }, [])
 
   return (
