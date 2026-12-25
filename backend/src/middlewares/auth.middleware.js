@@ -2,6 +2,17 @@ import jwt from "jsonwebtoken";
 import { config } from "../config/config.js";
 import userModel from "../models/user.model.js"
 
+export const authenticateUser = async (req, res, next) => {
+    const token = req.cookies.token;
+
+    if(!token) {
+        return res.status(401).json({
+            message: "Access denied. No token provided.",
+            success: false
+        })
+    }
+}
+
 export const authenticateSeller  = async (req, res, next) => {
     const token = req.cookies.token;
 
