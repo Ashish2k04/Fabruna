@@ -368,24 +368,9 @@ const Dashboard = () => {
     );
   });
 
-  const totalImages = products.reduce(
-    (sum, product) => sum + (Array.isArray(product?.images) ? product.images.length : 0),
-    0
-  );
-
-  const uniqueCurrencies = Array.from(
-    new Set(products.map((product) => product?.price?.currency).filter(Boolean))
-  );
-
-  const catalogValueLabel = (() => {
-    if (products.length === 0) return '—';
-    if (uniqueCurrencies.length === 1) {
-      const currency = uniqueCurrencies[0];
-      const total = products.reduce((sum, p) => sum + Number(p?.price?.amount ?? 0), 0);
-      return formatPrice({ amount: total, currency });
-    }
-    return `${uniqueCurrencies.length} Currencies`;
-  })();
+  // Placeholder counts — wire these up once orders API is ready
+  const pendingOrders = 0;
+  const deliveredOrders = 0;
 
   return (
     <main className="relative min-h-screen w-full bg-[#faf8f4] text-[#1c1b18] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#1c1b18] selection:text-[#faf8f4]">
@@ -424,7 +409,7 @@ const Dashboard = () => {
         {/* Minimal Summary Strip */}
         <section
           aria-label="Catalog summary"
-          className="grid grid-cols-2 sm:grid-cols-3 gap-8 pb-8 border-b border-[#e8e3da] mb-8"
+          className="grid grid-cols-2 sm:grid-cols-3 gap-8 pb-8 border-b border-[#e8e3da] mb-8 text-center"
         >
           <div>
             <p className="text-[10px] font-medium tracking-[0.18em] text-[#9b8f7e] uppercase mb-1.5">
@@ -437,19 +422,19 @@ const Dashboard = () => {
 
           <div>
             <p className="text-[10px] font-medium tracking-[0.18em] text-[#9b8f7e] uppercase mb-1.5">
-              Total Photos
+              Pending Orders
             </p>
             <p className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-3xl font-normal text-[#1c1b18] tabular-nums">
-              {totalImages}
+              {pendingOrders}
             </p>
           </div>
 
           <div className="col-span-2 sm:col-span-1">
             <p className="text-[10px] font-medium tracking-[0.18em] text-[#9b8f7e] uppercase mb-1.5">
-              Catalog Value
+              Delivered Orders
             </p>
             <p className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-3xl font-normal text-[#1c1b18] tabular-nums">
-              {catalogValueLabel}
+              {deliveredOrders}
             </p>
           </div>
         </section>
