@@ -3,13 +3,13 @@ import { useProduct } from '../hooks/useProduct.hook'
 import { useSelector } from 'react-redux'
 
 const Dashboard = () => {
-    const { handleGetSellerProduct } = useProduct();
-    const sellerProducts = useSelector(state => state.product.sellerProducts);
+  const { handleGetSellerProduct } = useProduct();
+  const sellerProducts = useSelector(state => state.product.sellerProducts);
 
-    useEffect(()=> {
-      handleGetSellerProduct();
-      console.log("SellerProducts for useSelector", sellerProducts)
-    }, [])
+  useEffect(() => {
+    handleGetSellerProduct();
+    console.log(sellerProducts)
+  }, [])
 
   return (
     <div>Dashboard</div>
