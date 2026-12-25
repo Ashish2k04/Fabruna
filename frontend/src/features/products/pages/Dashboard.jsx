@@ -303,15 +303,59 @@ const ProductDetailModal = ({ product, onClose }) => {
 
 const Dashboard = () => {
   const { handleGetSellerProduct } = useProduct();
-  const sellerProducts = useSelector((state) => state.product.sellerProducts);
+  const sellerProducts = useSelector((state) => state.product.sellerproducts);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fetchError, setFetchError] = useState('');
 
   useEffect(() => {
-    handleGetSellerProduct();
-    console.log(sellerProducts);
+    let isMounted = true;
+
+    const loadProducts = async () => {
+      setIsLoading(true);
+      setFetchError('');
+      try {
+        await handleGetSellerProduct();
+      } catch (err) {
+        if (isMounted) {
+          setFetchError(
+            err?.response?.data?.message ||
+              err?.message ||
+              'Failed to load your products. Please try again.'
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadProducts();
+
+    return () => {
+      isMounted = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleRetry = async () => {
+    setIsLoading(true);
+    setFetchError('');
+    try {
+      await handleGetSellerProduct();
+    } catch (err) {
+      setFetchError(
+        err?.response?.data?.message ||
+          err?.message ||
+          'Failed to load your products. Please try again.'
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const products = Array.isArray(sellerProducts) ? sellerProducts : [];
 
@@ -410,8 +454,41 @@ const Dashboard = () => {
           </div>
         </section>
 
+        {/* Fetch Error Feedback */}
+        {fetchError && (
+          <div
+            role="alert"
+            className="mb-8 p-3.5 bg-[#fdf2f2] border border-[#e6baba] text-[#8b2c2c] text-xs flex items-center justify-between gap-4"
+          >
+            <div className="flex items-center gap-2">
+              <svg
+                aria-hidden="true"
+                className="w-4 h-4 shrink-0 text-[#b42318]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <span>{fetchError}</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-[#8b2c2c] underline underline-offset-4 hover:text-[#1c1b18] transition-colors cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
         {/* Toolbar */}
-        {products.length > 0 && (
+        {!isLoading && products.length > 0 && (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
             <p className="text-[11px] uppercase tracking-[0.16em] text-[#8a847b]">
               Showing <span className="text-[#1c1b18] font-medium tabular-nums">{filteredProducts.length}</span>{' '}
@@ -446,8 +523,25 @@ const Dashboard = () => {
           </div>
         )}
 
-        {/* Product Grid / Empty States */}
-        {products.length === 0 ? (
+        {/* Product Grid / Loading / Empty States */}
+        {isLoading && products.length === 0 ? (
+          <section
+            aria-label="Loading products"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+          >
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="animate-pulse">
+                <div className="aspect-[4/5] w-full bg-[#efeae0] border border-[#e5e0d7] mb-4" />
+                <div className="flex items-center justify-between gap-4 mb-2">
+                  <div className="h-5 w-2/3 bg-[#efeae0]" />
+                  <div className="h-4 w-16 bg-[#efeae0]" />
+                </div>
+                <div className="h-3 w-full bg-[#efeae0] mb-1.5" />
+                <div className="h-3 w-4/5 bg-[#efeae0]" />
+              </div>
+            ))}
+          </section>
+        ) : products.length === 0 ? (
           <section className="border border-dashed border-[#d6d0c6] bg-white/40 py-20 px-6 text-center">
             <svg
               aria-hidden="true"
