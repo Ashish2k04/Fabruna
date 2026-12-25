@@ -86,14 +86,14 @@ const ProductCard = ({ product, onSelect }) => {
           </span>
         )}
 
-        {/* Prev / Next arrows on hover */}
+        {/* Prev / Next arrows (always subtly visible on touch/mobile, hover on desktop) */}
         {images.length > 1 && (
           <>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous image"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-[#faf8f4]/90 border border-[#ded9d0] text-[#1c1b18] opacity-0 group-hover:opacity-100 hover:bg-[#1c1b18] hover:text-[#faf8f4] hover:border-[#1c1b18] transition-all duration-200 cursor-pointer"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#faf8f4]/90 border border-[#ded9d0] text-[#1c1b18] opacity-85 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#1c1b18] hover:text-[#faf8f4] hover:border-[#1c1b18] transition-all duration-200 cursor-pointer"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 19l-7-7 7-7" />
@@ -103,7 +103,7 @@ const ProductCard = ({ product, onSelect }) => {
               type="button"
               onClick={handleNext}
               aria-label="Next image"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-[#faf8f4]/90 border border-[#ded9d0] text-[#1c1b18] opacity-0 group-hover:opacity-100 hover:bg-[#1c1b18] hover:text-[#faf8f4] hover:border-[#1c1b18] transition-all duration-200 cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#faf8f4]/90 border border-[#ded9d0] text-[#1c1b18] opacity-85 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#1c1b18] hover:text-[#faf8f4] hover:border-[#1c1b18] transition-all duration-200 cursor-pointer"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5l7 7-7 7" />
@@ -374,24 +374,24 @@ const Dashboard = () => {
 
   return (
     <main className="relative min-h-screen w-full bg-[#faf8f4] text-[#1c1b18] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#1c1b18] selection:text-[#faf8f4]">
-      <div className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-12 py-12 sm:py-16">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-10 lg:px-12 py-8 sm:py-16">
         {/* Header */}
-        <header className="pb-8 border-b border-[#e8e3da] mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+        <header className="pb-6 sm:pb-8 border-b border-[#e8e3da] mb-6 sm:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 sm:gap-6">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[#9b8f7e] uppercase mb-2.5">
+            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] text-[#9b8f7e] uppercase mb-2 sm:mb-2.5">
               Seller Studio
             </p>
-            <h1 className="font-['Playfair_Display',Georgia,serif] text-[32px] sm:text-[42px] font-normal text-[#1c1b18] tracking-tight leading-tight">
+            <h1 className="font-['Playfair_Display',Georgia,serif] text-[30px] sm:text-[42px] font-normal text-[#1c1b18] tracking-tight leading-tight">
               Your <span className="italic">Collection.</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#7a746c] mt-2 font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#7a746c] mt-1.5 sm:mt-2 font-light leading-relaxed">
               Manage and review all products currently listed in your catalog.
             </p>
           </div>
 
           <Link
             to="/seller/create-product"
-            className="inline-flex items-center justify-center gap-2 bg-[#1c1b18] hover:bg-[#2d2b26] active:scale-[0.99] text-[#faf8f4] font-medium py-3.5 px-6 rounded-none transition-all duration-200 text-[11px] uppercase tracking-[0.2em] shrink-0"
+            className="inline-flex items-center justify-center gap-2 bg-[#1c1b18] hover:bg-[#2d2b26] active:scale-[0.99] text-[#faf8f4] font-medium py-3 sm:py-3.5 px-6 rounded-none transition-all duration-200 text-[11px] uppercase tracking-[0.2em] shrink-0"
           >
             <svg
               aria-hidden="true"
@@ -409,10 +409,10 @@ const Dashboard = () => {
         {/* Minimal Summary Strip */}
         <section
           aria-label="Catalog summary"
-          className="grid grid-cols-2 sm:grid-cols-3 gap-8 pb-8 border-b border-[#e8e3da] mb-8 text-center"
+          className="grid grid-cols-3 divide-x divide-[#e8e3da] pb-6 sm:pb-8 border-b border-[#e8e3da] mb-6 sm:mb-8 text-center"
         >
-          <div>
-            <p className="text-[10px] font-medium tracking-[0.18em] text-[#9b8f7e] uppercase mb-1.5">
+          <div className="flex flex-col items-center justify-between px-2 sm:px-4 gap-1.5">
+            <p className="text-[9px] sm:text-[10px] font-medium tracking-[0.1em] sm:tracking-[0.18em] text-[#9b8f7e] uppercase leading-snug">
               Total Products
             </p>
             <p className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-3xl font-normal text-[#1c1b18] tabular-nums">
@@ -420,8 +420,8 @@ const Dashboard = () => {
             </p>
           </div>
 
-          <div>
-            <p className="text-[10px] font-medium tracking-[0.18em] text-[#9b8f7e] uppercase mb-1.5">
+          <div className="flex flex-col items-center justify-between px-2 sm:px-4 gap-1.5">
+            <p className="text-[9px] sm:text-[10px] font-medium tracking-[0.1em] sm:tracking-[0.18em] text-[#9b8f7e] uppercase leading-snug">
               Pending Orders
             </p>
             <p className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-3xl font-normal text-[#1c1b18] tabular-nums">
@@ -429,8 +429,8 @@ const Dashboard = () => {
             </p>
           </div>
 
-          <div className="col-span-2 sm:col-span-1">
-            <p className="text-[10px] font-medium tracking-[0.18em] text-[#9b8f7e] uppercase mb-1.5">
+          <div className="flex flex-col items-center justify-between px-2 sm:px-4 gap-1.5">
+            <p className="text-[9px] sm:text-[10px] font-medium tracking-[0.1em] sm:tracking-[0.18em] text-[#9b8f7e] uppercase leading-snug">
               Delivered Orders
             </p>
             <p className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-3xl font-normal text-[#1c1b18] tabular-nums">
@@ -474,8 +474,8 @@ const Dashboard = () => {
 
         {/* Toolbar */}
         {!isLoading && products.length > 0 && (
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[#8a847b]">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-4 mb-6 sm:mb-10">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#8a847b]">
               Showing <span className="text-[#1c1b18] font-medium tabular-nums">{filteredProducts.length}</span>{' '}
               of <span className="text-[#1c1b18] font-medium tabular-nums">{products.length}</span>{' '}
               {products.length === 1 ? 'product' : 'products'}
@@ -574,7 +574,7 @@ const Dashboard = () => {
         ) : (
           <section
             aria-label="Seller products"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 sm:gap-y-12"
           >
             {filteredProducts.map((product) => (
               <ProductCard
