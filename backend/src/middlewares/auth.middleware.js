@@ -11,6 +11,14 @@ export const authenticateUser = async (req, res, next) => {
             success: false
         })
     }
+
+    try{
+       const decode = jwt.verify(token, config.JWT_SECRET);
+    }
+    catch(error){
+        error.status = 401;
+        next(error);
+    }
 }
 
 export const authenticateSeller  = async (req, res, next) => {
