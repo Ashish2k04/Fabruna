@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import {register, login, googleAuthCallback} from '../controllers/auth.controller.js';
 import {registerValidator, loginValidator} from '../validators/auth.validator.js';
+import { authenticateUser } from '../middlewares/auth.middleware.js';
 import passport from 'passport';
 
 const authRouter = Router();
@@ -15,6 +16,6 @@ authRouter.get('/google/callback', passport.authenticate('google', {session: fal
  googleAuthCallback
 );
 
-authRouter.get('/me')
+//authRouter.get('/me', {})
 
 export default authRouter;
