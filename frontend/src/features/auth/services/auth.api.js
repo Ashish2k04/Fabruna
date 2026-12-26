@@ -28,5 +28,11 @@ export async function login({email, password}) {
 }
 
 export async function getMe() {
-   
+   try{
+
+   }
+   catch(err){
+      console.log(err.response?.data);
+      throw err;
+   }
 }
