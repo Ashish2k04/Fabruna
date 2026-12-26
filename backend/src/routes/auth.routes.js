@@ -16,6 +16,6 @@ authRouter.get('/google/callback', passport.authenticate('google', {session: fal
  googleAuthCallback
 );
 
-authRouter.get('/me', getMe, authenticateUser);
+authRouter.get('/me', authenticateUser, getMe);
 
 export default authRouter;
