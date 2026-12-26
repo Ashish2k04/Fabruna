@@ -110,7 +110,14 @@ async function googleAuthCallback(req, res, next) {
 }
 
 async function getMe(req, res, next) {
+    const user = req.user;
+    console.log(user.id)
 
+    return res.status(200).json({
+        message: "User fetched successfully.",
+        success: true,
+        user
+    });
 }
 
 export { register, login, googleAuthCallback, getMe };   
