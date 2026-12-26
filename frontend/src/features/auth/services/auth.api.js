@@ -26,3 +26,7 @@ export async function login({email, password}) {
       throw err;
    }
 }
+
+export async function getMe() {
+   
+}
