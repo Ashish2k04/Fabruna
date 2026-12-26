@@ -15,7 +15,7 @@ export const authenticateUser = async (req, res, next) => {
     try{
        const decode = jwt.verify(token, config.JWT_SECRET);
 
-       const user = userModel.findById(decode.id);
+       const user = await userModel.findById(decode.id);
 
        if(!user){
          return res.status(404).json({
