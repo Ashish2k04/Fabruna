@@ -44,6 +44,7 @@ export const useAuth = () => {
     }
 
     async function handleGetMe() {
+       dispatch(setLoading(true));
        try{
           const response = await getMe();
           dispatch(setUser(response.user))
@@ -52,6 +53,9 @@ export const useAuth = () => {
            const message = err?.response?.data?.message || err?.message || "User fetch failed.";
            dispatch(setError(message));
            throw new Error(message);
+       }
+       finally{
+              dispatch(setLoading(false));
        }
     }
 
