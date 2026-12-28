@@ -43,6 +43,17 @@ export const useAuth = () => {
         }
     }
 
+    async function handleGetMe() {
+       try{
+       
+       }
+       catch(err){
+           const message = err?.response?.data?.message || err?.message || "Login failed.";
+           dispatch(setError(message));
+           throw new Error(message);
+       }
+    }
+
     return {
         handleRegister,
         handleLogin
