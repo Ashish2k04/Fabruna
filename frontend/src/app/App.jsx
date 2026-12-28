@@ -6,6 +6,7 @@ import "./App.css"
 
 const App = () => {
   const { handleGetMe } = useAuth();
+  const user = useSelector(state=>state.auth.user)
   return (
     <div>
       <RouterProvider router={routes} />
