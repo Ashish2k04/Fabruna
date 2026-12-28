@@ -4,6 +4,7 @@ import { useAuth } from "../features/auth/hooks/useAuth.hook";
 import "./App.css"
 
 const App = () => {
+  const { handleGetMe } = useAuth();
   return (
     <div>
       <RouterProvider router={routes} />
