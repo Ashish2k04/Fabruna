@@ -55,7 +55,7 @@ export const useAuth = () => {
            throw new Error(message);
        }
        finally{
-              dispatch(setLoading(false));
+          dispatch(setLoading(false));
        }
     }
 
