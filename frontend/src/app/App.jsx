@@ -9,6 +9,10 @@ const App = () => {
   const { handleGetMe } = useAuth();
   const user = useSelector(state=>state.auth.user);
 
+  useEffect(()=>{
+    handleGetMe();
+  },[])
+
   return (
     <div>
       <RouterProvider router={routes} />
