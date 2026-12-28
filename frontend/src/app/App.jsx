@@ -2,11 +2,13 @@ import {RouterProvider} from "react-router";
 import { routes } from "./app.routes";
 import { useAuth } from "../features/auth/hooks/useAuth.hook";
 import { useSelector } from "react-redux";
+import { useEffect } from "react";
 import "./App.css"
 
 const App = () => {
   const { handleGetMe } = useAuth();
-  const user = useSelector(state=>state.auth.user)
+  const user = useSelector(state=>state.auth.user);
+
   return (
     <div>
       <RouterProvider router={routes} />
