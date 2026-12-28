@@ -45,10 +45,11 @@ export const useAuth = () => {
 
     async function handleGetMe() {
        try{
-       
+          const response = await getMe();
+          dispatch(response.user)
        }
        catch(err){
-           const message = err?.response?.data?.message || err?.message || "Login failed.";
+           const message = err?.response?.data?.message || err?.message || "User fetch failed.";
            dispatch(setError(message));
            throw new Error(message);
        }
