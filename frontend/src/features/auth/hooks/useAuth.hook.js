@@ -57,6 +57,7 @@ export const useAuth = () => {
 
     return {
         handleRegister,
-        handleLogin
+        handleLogin,
+        handleGetMe
     };
 };
