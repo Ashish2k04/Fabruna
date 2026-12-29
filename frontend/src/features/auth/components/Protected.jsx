@@ -16,7 +16,7 @@ const Protected = ({ children, role = "buyer" }) => {
     }
 
     if (user?.role !== role) {
-        return <Navigate to="/login" />
+        return <Navigate to="/" />
     }
 
     return children
