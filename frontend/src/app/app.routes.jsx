@@ -26,7 +26,7 @@ export const routes = createBrowserRouter([
                 element: <Protected role="seller"><CreateProduct /></Protected>
             },
             {
-                element: <Dashboard />,
+                element: <Protected role="seller"><Dashboard /></Protected>>,
                 path: "/seller/dashboard"
             },
         ]
