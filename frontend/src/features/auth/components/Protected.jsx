@@ -1,7 +1,7 @@
-import {Navigate} from "react-router";
-import {useSelector} from "react-redux";
+import { Navigate } from "react-router";
+import { useSelector } from "react-redux";
 
-const Protected = ({children}) => {
+const Protected = ({ children }) => {
   const user = useSelector((state) => state.auth.user);
   const loading = useSelector((state) => state.auth.loading);
 
@@ -13,7 +13,11 @@ const Protected = ({children}) => {
     return <Navigate to="/login" replace />;
   }
 
-    return children;
-}
+  if (user.role !== role) {
+    return <Navigate to="/" />;
+  }
 
-export default Protected
+  return children;
+};
+
+export default Protected;
