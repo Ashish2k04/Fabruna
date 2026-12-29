@@ -7,11 +7,13 @@ import "./App.css"
 
 const App = () => {
   const { handleGetMe } = useAuth();
-  const user = useSelector(state=>state.auth.user);
+  const user = useSelector(state=>state?.auth?.user);
 
   useEffect(()=>{
     handleGetMe();
   },[])
+
+  console.log("Current User:", user);
 
   return (
     <div>
