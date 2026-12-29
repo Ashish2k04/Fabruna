@@ -2,7 +2,7 @@ import {Navigate} from "react-router";
 import {useSelector} from "react-redux";
 
 const Protected = ({children}) => {
-  const {user, loading} = useSelector((state) => state.auth);
+  const user= useSelector((state) => state.auth.user);
 
   if (loading) {
     return <div>Loading...</div>;
