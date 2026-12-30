@@ -63,6 +63,10 @@ async function getSellerProducts(req, res, next) {
    }
 }
 
+async function getAllProducts(){
+   
+}
+
 export {
    createProduct,
    getSellerProducts
