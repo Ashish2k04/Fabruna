@@ -63,7 +63,7 @@ const Login = () => {
     setSuccessMessage('');
 
     try {
-      await handleLogin({
+      const user = await handleLogin({
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
       });
