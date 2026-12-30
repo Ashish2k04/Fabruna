@@ -67,9 +67,12 @@ const Login = () => {
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
       });
-
       setSuccessMessage('Login successful! Redirecting...');
-      navigate('/');
+      
+      if(user?.role === 'buyer'){
+        navigate('/');
+      }
+      
     } catch (err) {
       setServerError(err?.message || 'Invalid email or password.');
     } finally {
