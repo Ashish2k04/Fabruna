@@ -120,7 +120,7 @@ const Login = () => {
       {/* ============================================================== */}
       <section className="w-full lg:w-1/2 flex-1 flex flex-col justify-center items-center px-6 sm:px-12 lg:px-16 xl:px-20 py-12 lg:py-10 bg-[#faf8f4]">
 
-        <div className="w-full max-w-[400px] mx-auto">
+        <div className="w-full max-w-100 mx-auto">
 
           {/* Mobile Brand Logo Header */}
           <div className="lg:hidden mb-8">
