@@ -64,7 +64,17 @@ async function getSellerProducts(req, res, next) {
 }
 
 async function getAllProducts(req, res, next){
+   try{
+      const products = await productModel.find();
 
+      return res.status(200).json({
+         message: "Products fetched successfully.",
+         success: true
+      })
+   }
+   catch(error){
+      next(error);
+   }
 }
 
 export {
