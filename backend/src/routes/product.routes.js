@@ -9,4 +9,6 @@ const productRouter = Router();
 productRouter.post("/createProduct", authenticateSeller, uploadToMulter.array("image", 5), CreateProductValidator, createProduct);
 productRouter.get("/seller", authenticateSeller, getSellerProducts);
 
+productRouter.get("/")
+
 export default productRouter;
