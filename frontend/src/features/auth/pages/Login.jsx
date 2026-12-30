@@ -99,7 +99,7 @@ const Login = () => {
             className="w-full h-full object-cover object-center"
           />
           {/* Subtle bottom scrim for readable serif text */}
-          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/50 via-black/20 to-transparent" />
         </div>
 
         {/* Editorial Text at Bottom Left */}
