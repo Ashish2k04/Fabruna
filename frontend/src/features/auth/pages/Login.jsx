@@ -72,6 +72,9 @@ const Login = () => {
       if(user?.role === 'buyer'){
         navigate('/');
       }
+      else if(user?.role === 'seller'){
+        navigate('/seller/dashboard');
+      }
       
     } catch (err) {
       setServerError(err?.message || 'Invalid email or password.');
