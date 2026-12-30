@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { authenticateSeller } from '../middlewares/auth.middleware.js';
-import { createProduct, getSellerProducts } from '../controllers/product.controller.js';
+import { createProduct, getSellerProducts, getAllProducts } from '../controllers/product.controller.js';
 import { uploadToMulter } from '../middlewares/multer.middleware.js';
 import {CreateProductValidator} from "../validators/product.validator.js";
 
