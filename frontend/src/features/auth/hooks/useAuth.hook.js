@@ -12,7 +12,7 @@ export const useAuth = () => {
             if (response?.user) {
                 dispatch(setUser(response.user));
             }
-            return response;
+            return response.user;
         }
         catch (err) {
             const message = err?.response?.data?.message || err?.message || "Registration failed.";
