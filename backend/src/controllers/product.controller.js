@@ -69,7 +69,8 @@ async function getAllProducts(req, res, next){
 
       return res.status(200).json({
          message: "Products fetched successfully.",
-         success: true
+         success: true,
+         products
       })
    }
    catch(error){
