@@ -63,7 +63,7 @@ async function getSellerProducts(req, res, next) {
    }
 }
 
-async function getAllProducts(){
+async function getAllProducts(req, res, next){
 
 }
 
