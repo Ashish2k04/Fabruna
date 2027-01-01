@@ -32,6 +32,7 @@ export async function getSellerProducts() {
 export async function getAllProducts() {
      try{
         const response = productApi.get("/getProducts");
+        console.log(response.data);
      }
      catch(error){
       console.log(error.response?.data);
