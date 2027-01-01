@@ -28,3 +28,7 @@ export async function getSellerProducts() {
       throw error
    }
 }
+
+export async function getAllProducts() {
+   
+}
