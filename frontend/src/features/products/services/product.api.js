@@ -30,5 +30,11 @@ export async function getSellerProducts() {
 }
 
 export async function getAllProducts() {
-   
+     try{
+        
+     }
+     catch(error){
+      console.log(error.response?.data);
+      throw error;
+     }
 }
